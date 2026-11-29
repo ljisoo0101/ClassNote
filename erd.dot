@@ -1,0 +1,14 @@
+digraph ERD {
+ graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.9", splines=ortho];
+ node [shape=plain, fontname="Arial"];
+ edge [color="#71866d", penwidth=1.5, arrowsize=0.7];
+ courses [label=< <table border="1" cellborder="0" cellspacing="0" cellpadding="8" color="#71866d"><tr><td bgcolor="#71866d"><font color="white"><b>COURSES</b></font></td></tr><tr><td align="left"><b>PK</b> course_id</td></tr><tr><td align="left">course_name</td></tr><tr><td align="left">professor</td></tr><tr><td align="left">location</td></tr><tr><td align="left">color</td></tr></table> >];
+ notes [label=< <table border="1" cellborder="0" cellspacing="0" cellpadding="8" color="#8c85ad"><tr><td bgcolor="#8c85ad"><font color="white"><b>NOTES</b></font></td></tr><tr><td align="left"><b>PK</b> note_id</td></tr><tr><td align="left"><b>FK</b> course_id</td></tr><tr><td align="left">title</td></tr><tr><td align="left">content</td></tr><tr><td align="left">lecture_date</td></tr><tr><td align="left">is_important</td></tr></table> >];
+ assignments [label=< <table border="1" cellborder="0" cellspacing="0" cellpadding="8" color="#c2946e"><tr><td bgcolor="#c2946e"><font color="white"><b>ASSIGNMENTS</b></font></td></tr><tr><td align="left"><b>PK</b> assignment_id</td></tr><tr><td align="left"><b>FK</b> course_id</td></tr><tr><td align="left">title</td></tr><tr><td align="left">description</td></tr><tr><td align="left">deadline</td></tr><tr><td align="left">status</td></tr></table> >];
+ class_events [label=< <table border="1" cellborder="0" cellspacing="0" cellpadding="8" color="#7a9b88"><tr><td bgcolor="#7a9b88"><font color="white"><b>CLASS_EVENTS</b></font></td></tr><tr><td align="left"><b>PK</b> event_id</td></tr><tr><td align="left"><b>FK</b> course_id</td></tr><tr><td align="left">title</td></tr><tr><td align="left">content</td></tr><tr><td align="left">event_date</td></tr></table> >];
+ class_schedule [label=< <table border="1" cellborder="0" cellspacing="0" cellpadding="8" color="#a2a6a0"><tr><td bgcolor="#a2a6a0"><font color="white"><b>CLASS_SCHEDULE</b></font></td></tr><tr><td align="left"><b>PK</b> schedule_id</td></tr><tr><td align="left"><b>FK</b> course_id</td></tr><tr><td align="left">day_of_week</td></tr><tr><td align="left">start_time</td></tr><tr><td align="left">end_time</td></tr></table> >];
+ courses -> notes [label="1 : N"];
+ courses -> assignments [label="1 : N"];
+ courses -> class_events [label="1 : N"];
+ courses -> class_schedule [label="1 : N"];
+}
